@@ -181,7 +181,15 @@
       "zéro Ecaflip n'a été trahi dans ce build",
       "pas de perco sur cette page",
       "cette ligne change, l'app pas tant que ça",
-      "build {hash}, pour les complotistes"
+      "build {hash}, pour les complotistes",
+      "déployé sans potion de rappel",
+      "Xelor a remonté le temps de compilation",
+      "Eniripsa a soigné tous les warnings",
+      "Iop a foncé, le CI a suivi",
+      "Feca a posé un bouclier sur la prod",
+      "Enutrof a creusé ce commit, zéro kama",
+      "Sadida a fait pousser ce déploiement",
+      "build {hash}, finition sur glyphe blanc"
     ],
     "columns": {
       "project": "Projet",
