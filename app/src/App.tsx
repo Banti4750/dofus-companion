@@ -257,6 +257,7 @@ function AppMain() {
         onQueryChange={handleQueryChange}
         searchRef={searchRef}
         onOpenSettings={openSettings}
+        onToggleLang={toggleLangPersisted}
       />
 
       {update && (

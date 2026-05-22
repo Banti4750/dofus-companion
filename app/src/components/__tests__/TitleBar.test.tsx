@@ -43,6 +43,7 @@ describe('TitleBar', () => {
         onQueryChange={() => {}}
         searchRef={searchRef}
         onOpenSettings={onOpen}
+        onToggleLang={() => {}}
       />,
     );
     const btn = container!.querySelector<HTMLButtonElement>('.title-bar__icon-btn');
@@ -59,13 +60,15 @@ describe('TitleBar', () => {
         onQueryChange={() => {}}
         searchRef={searchRef}
         onOpenSettings={() => {}}
+        onToggleLang={() => {}}
       />,
     );
     const btn = container!.querySelector<HTMLButtonElement>('.title-bar__icon-btn');
     expect(btn?.getAttribute('aria-label')).toBeTruthy();
   });
 
-  it('does not render a LangToggle (gear opens settings instead)', () => {
+  it('renders the language toggle with the current code and a localized target tooltip', () => {
+    useAppStore.setState({ lang: 'fr' });
     const searchRef = createRef<HTMLInputElement>();
     render(
       <TitleBar
@@ -73,10 +76,36 @@ describe('TitleBar', () => {
         onQueryChange={() => {}}
         searchRef={searchRef}
         onOpenSettings={() => {}}
+        onToggleLang={() => {}}
       />,
     );
-    // FR / EN toggle used to live in the title bar — ensure it's gone.
-    expect(container!.innerHTML).not.toContain('FR');
-    expect(container!.innerHTML).not.toContain('EN');
+    // In French the button shows "FR" and the tooltip points to the target language.
+    const btn = Array.from(container!.querySelectorAll('button')).find(
+      (b) => b.textContent === 'FR',
+    );
+    expect(btn).toBeTruthy();
+    expect(btn!.getAttribute('title')).toBe('Switch to English (Ctrl+L)');
+  });
+
+  it('calls onToggleLang when the language button is clicked', () => {
+    useAppStore.setState({ lang: 'en' });
+    const onToggleLang = vi.fn();
+    const searchRef = createRef<HTMLInputElement>();
+    render(
+      <TitleBar
+        query=""
+        onQueryChange={() => {}}
+        searchRef={searchRef}
+        onOpenSettings={() => {}}
+        onToggleLang={onToggleLang}
+      />,
+    );
+    const btn = Array.from(container!.querySelectorAll('button')).find(
+      (b) => b.textContent === 'EN',
+    );
+    expect(btn).toBeTruthy();
+    expect(btn!.getAttribute('title')).toBe('Passer en français (Ctrl+L)');
+    act(() => btn!.click());
+    expect(onToggleLang).toHaveBeenCalledTimes(1);
   });
 });

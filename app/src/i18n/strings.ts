@@ -34,6 +34,8 @@ export interface UiStrings {
     fr: string;
     en: string;
     toggleHint: string;
+    /** Title-bar toggle tooltip, written in the *target* language + Ctrl+L hint. */
+    langToggleTooltip: string;
   };
   titleBar: {
     dragHandle: string;
@@ -200,6 +202,8 @@ const fr: UiStrings = {
     fr: 'FR',
     en: 'EN',
     toggleHint: 'Changer de langue',
+    // UI is in French → tooltip points to the language you'd switch to.
+    langToggleTooltip: 'Switch to English (Ctrl+L)',
   },
   footer: {
     navigate: 'Naviguer',
@@ -366,6 +370,8 @@ const en: UiStrings = {
     fr: 'FR',
     en: 'EN',
     toggleHint: 'Change language',
+    // UI is in English → tooltip points to the language you'd switch to.
+    langToggleTooltip: 'Passer en français (Ctrl+L)',
   },
   footer: {
     navigate: 'Navigate',

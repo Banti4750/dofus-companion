@@ -17,10 +17,18 @@ interface TitleBarProps {
   searchRef: React.RefObject<HTMLInputElement | null>;
   /** Opens the v0.5.3 settings panel. Rendered next to the close cross. */
   onOpenSettings: () => void;
+  /** Toggles the UI language (persisted). Wired to the same path as Ctrl+L. */
+  onToggleLang: () => void;
 }
 
-export function TitleBar({ query, onQueryChange, searchRef, onOpenSettings }: TitleBarProps) {
-  const { t } = useI18n();
+export function TitleBar({
+  query,
+  onQueryChange,
+  searchRef,
+  onOpenSettings,
+  onToggleLang,
+}: TitleBarProps) {
+  const { t, lang } = useI18n();
   const hide = () => getCurrentWindow().hide();
 
   return (
@@ -119,6 +127,30 @@ export function TitleBar({ query, onQueryChange, searchRef, onOpenSettings }: Ti
           onBlur={(e) => (e.target.style.borderColor = 'var(--border-default)')}
         />
       </div>
+
+      <button
+        type="button"
+        onClick={onToggleLang}
+        title={t.lang.langToggleTooltip}
+        aria-label={t.lang.langToggleTooltip}
+        style={{
+          background: 'transparent',
+          border: '1px solid var(--border-default)',
+          color: 'var(--text-muted)',
+          cursor: 'pointer',
+          padding: 'var(--density-pad-icon-btn)',
+          borderRadius: 'var(--radius-sm)',
+          fontSize: 11,
+          fontWeight: 600,
+          lineHeight: 1,
+          letterSpacing: '0.5px',
+          flexShrink: 0,
+        }}
+        onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-primary)')}
+        onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}
+      >
+        {lang === 'fr' ? t.lang.fr : t.lang.en}
+      </button>
 
       <button
         type="button"
